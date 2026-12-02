@@ -32,7 +32,7 @@ jobs:
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
             echo "gradle-wrapper.jar ausente: gerando com Gradle 8.5"
             mkdir -p /tmp/wrapgen
-            (cd /tmp/wrapgen && gradle wrapper --gradle-version 8.5 --distribution-type bin)
+            (cd /tmp/wrapgen && touch settings.gradle && gradle wrapper --gradle-version 8.5 --distribution-type bin)
             mkdir -p gradle/wrapper
             cp /tmp/wrapgen/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
           fi
