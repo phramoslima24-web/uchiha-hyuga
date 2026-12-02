@@ -1,0 +1,8 @@
+{
+  "msg.uchiha_hyuga_evolution.eyeball_received": "You obtained a Byakugan eyeball from the fallen Hyuga.",
+  "msg.uchiha_hyuga_evolution.transplant_done": "The Byakugan transplant succeeded. Your eyes can now evolve further.",
+  "msg.uchiha_hyuga_evolution.already_transplanted": "You already carry a transplanted Byakugan.",
+  "msg.uchiha_hyuga_evolution.byakugan_on": "Byakugan awakened.",
+  "msg.uchiha_hyuga_evolution.combined_on": "Combined Mode: Rinnegan and Mangekyou Sharingan.",
+  "msg.uchiha_hyuga_evolution.combined_requirements": "Combined Mode requires an unlocked Mangekyou Sharingan and Rinnegan."
+}

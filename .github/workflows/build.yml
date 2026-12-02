@@ -1,0 +1,62 @@
+name: Build Uchiha Hyuga Evolution
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Garantir Gradle Wrapper (gera o gradle-wrapper.jar se faltar)
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "gradle-wrapper.jar ausente: gerando com Gradle 8.5"
+            mkdir -p /tmp/wrapgen
+            (cd /tmp/wrapgen && gradle wrapper --gradle-version 8.5 --distribution-type bin)
+            mkdir -p gradle/wrapper
+            cp /tmp/wrapgen/gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
+          fi
+          chmod +x gradlew
+          ./gradlew --version
+
+      - name: Compilar (gradlew build)
+        run: |
+          set -o pipefail
+          ./gradlew build --stacktrace --console=plain 2>&1 | tee build.log
+
+      - name: Publicar JAR como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: uchiha_hyuga_evolution-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Mostrar erros de compilacao
+        if: failure()
+        run: |
+          echo "=== Erros de compilacao / falhas ==="
+          grep -nE "error:|FAILED|What went wrong|Execution failed|cannot find symbol|BUILD FAILED" build.log | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+          echo "--- ultimas 80 linhas do log ---"
+          tail -n 80 build.log
